@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thanks for Visiting!</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #f8fafc;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .card {
+      width: 100%;
+      max-width: 400px;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 28px 22px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      text-align: center;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.5rem;
+      color: #0f172a;
+    }
+    .sub {
+      margin: 0 0 20px;
+      font-size: 0.95rem;
+      color: #64748b;
+    }
+    .stars {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .star {
+      font-size: 2.3rem;
+      background: none;
+      border: none;
+      color: #cbd5e1;
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.12s ease, color 0.12s ease;
+    }
+    .star.active { color: #f59e0b; }
+    .star:active { transform: scale(1.18); }
+
+    .review-wrap {
+      position: relative;
+      margin-bottom: 18px;
+    }
+    textarea {
+      width: 100%;
+      min-height: 110px;
+      padding: 14px 52px 14px 14px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      font-size: 0.98rem;
+      color: #0f172a;
+      background: #f8fafc;
+      resize: none;
+      outline: none;
+      line-height: 1.45;
+    }
+    textarea:focus {
+      border-color: #2563eb;
+      background: #ffffff;
+    }
+    .dice-btn {
+      position: absolute;
+      right: 10px;
+      top: 10px;
+      width: 38px;
+      height: 38px;
+      border: none;
+      border-radius: 10px;
+      background: #eff6ff;
+      font-size: 1.25rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s ease;
+    }
+    .dice-btn:active {
+      transform: rotate(45deg) scale(0.95);
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 14px;
+      background: #16a34a;
+      color: #ffffff;
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25);
+    }
+    .submit-btn:active {
+      transform: scale(0.98);
+    }
+    .msg {
+      margin-top: 12px;
+      font-size: 0.86rem;
+      color: #16a34a;
+      min-height: 18px;
+    }
+    .fallback-link {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 0.88rem;
+      color: #2563eb;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Thanks for visiting us! 🙏</h1>
+    <p class="sub">Apna experience share karein, humein bahut khushi hogi.</p>
+
+    <div class="stars" id="stars" aria-label="Rate us"></div>
+
+    <div class="review-wrap">
+      <textarea id="reviewText" placeholder="Apna review likhein ya dice dabayein..."></textarea>
+      <button type="button" class="dice-btn" id="diceBtn" title="Change review">🎲</button>
+    </div>
+
+    <button type="button" class="submit-btn" id="submitBtn">Submit Review</button>
+    <div class="msg" id="msg"></div>
+    <a class="fallback-link" id="fallbackLink" href="https://maps.app.goo.gl/L13Z338MK5SDaU5Q6?g_st=ac">
+      Open Google Maps directly
+    </a>
+  </div>
+
+  <script>
+    const GOOGLE_PLACE_ID = ""; // Jab ChIJ... Place ID mil jaye to yahan daal dein
+    const MAPS_FALLBACK_URL = "https://maps.app.goo.gl/L13Z338MK5SDaU5Q6?g_st=ac";
+    const RESTAURANT_NAME = "My Restaurant";
+
+    const BASE_REVIEWS = [
+      "Khana ekdum zabardast tha, taste bilkul fresh aur ghar jaisa.",
+      "Staff ka behaviour bahut polite aur helpful tha.",
+      "Service kaafi fast thi, bilkul wait nahi karna pada.",
+      "Ambience bahut achha hai, family aur friends ke saath aane ke liye best jagah.",
+      "Portion size aur price dono ekdum value for money hain.",
+      "Safai aur hygiene ka bahut achha dhyan rakha gaya hai.",
+      "Starter se leke dessert tak sab kuch mast laga.",
+      "Weekend pe bhi management smooth tha, definitely dobara aayenge.",
+      "Spices bilkul balanced thi, na zyada teekha na pheeka.",
+      "Quick bite aur dinner dono ke liye badiya jagah hai.",
+      "Amazing food quality and super fresh ingredients.",
+      "Friendly staff and prompt service throughout the visit.",
+      "Cozy ambiance with clean seating and great vibes.",
+      "Great value for money with generous portions.",
+      "Consistent taste—easily one of our favorite spots nearby.",
+      "Well-maintained hygiene and smooth table management.",
+      "Loved the flavors; would definitely recommend to friends.",
+      "Fast service and neatly packed orders."
+    ];
+
+    const ENDINGS = [
+      "Bahut badhiya experience!",
+      "Full paisa vasool.",
+      "Highly recommended!",
+      "Dil khush ho gaya.",
+      "Definitely coming back soon.",
+      "Solid 5 stars!"
+    ];
+
+    const REVIEWS = [
+      ...BASE_REVIEWS,
+      ...BASE_REVIEWS.flatMap(r => ENDINGS.map(e => `${r} ${e}`))
+    ];
+
+    let rating = 5;
+    const starsEl = document.getElementById("stars");
+    const reviewEl = document.getElementById("reviewText");
+    const msgEl = document.getElementById("msg");
+    const fallbackLink = document.getElementById("fallbackLink");
+
+    function renderStars() {
+      starsEl.innerHTML = "";
+      for (let i = 1; i <= 5; i++) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "star" + (i <= rating ? " active" : "");
+        b.textContent = "★";
+        b.onclick = () => {
+          rating = i;
+          renderStars();
+        };
+        starsEl.appendChild(b);
+      }
+    }
+
+    function rollDice() {
+      const pick = REVIEWS[Math.floor(Math.random() * REVIEWS.length)];
+      reviewEl.value = pick;
+    }
+
+    function getMapsUrl() {
+      if (GOOGLE_PLACE_ID.trim()) {
+        return `https://search.google.com/local/writereview?placeid=${encodeURIComponent(GOOGLE_PLACE_ID.trim())}`;
+      }
+      if (MAPS_FALLBACK_URL.trim()) {
+        return MAPS_FALLBACK_URL.trim();
+      }
+      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(RESTAURANT_NAME + " reviews")}`;
+    }
+
+    function syncFallbackLink() {
+      fallbackLink.href = getMapsUrl();
+    }
+
+    document.getElementById("diceBtn").onclick = () => {
+      rollDice();
+      msgEl.textContent = "";
+    };
+
+    document.getElementById("submitBtn").onclick = () => {
+      const text = reviewEl.value.trim();
+      const url = getMapsUrl();
+
+      if (text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).catch(() => {});
+        } else {
+          reviewEl.select();
+          document.execCommand("copy");
+        }
+        msgEl.textContent = "Review copy ho gaya! Google Maps khul raha hai...";
+      }
+
+      window.location.href = url;
+    };
+
+    renderStars();
+    rollDice();
+    syncFallbackLink();
+  </script>
+</body>
+</html>
