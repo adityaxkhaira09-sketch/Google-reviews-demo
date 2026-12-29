@@ -3,131 +3,226 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Thanks for Visiting!</title>
+  <title>Vikas Sweets & Restaurant - Review</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    * {
+      box-sizing: border-box;
+      font-family: 'Fredoka', system-ui, -apple-system, sans-serif;
+    }
+
     body {
       margin: 0;
       min-height: 100vh;
-      background: #f8fafc;
-      color: #0f172a;
+      background-color: #fff3d6;
+      background-image:
+        radial-gradient(#ffd166 2px, transparent 2px),
+        radial-gradient(#ff9f1c 1.5px, transparent 1.5px);
+      background-size: 36px 36px;
+      background-position: 0 0, 18px 18px;
+      color: #2b1d0e;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 18px;
+      overflow-x: hidden;
     }
+
     .card {
+      position: relative;
       width: 100%;
-      max-width: 400px;
-      background: #ffffff;
-      border-radius: 20px;
-      padding: 28px 22px;
-      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      max-width: 410px;
+      background: #fffdf7;
+      border: 4px solid #2b1d0e;
+      border-radius: 28px;
+      padding: 28px 20px 24px;
+      box-shadow: 0 10px 0 #2b1d0e;
       text-align: center;
     }
+
+    .chef-badge {
+      width: 74px;
+      height: 74px;
+      margin: -62px auto 10px;
+      background: #ff6b35;
+      border: 4px solid #2b1d0e;
+      border-radius: 50%;
+      box-shadow: 0 6px 0 #2b1d0e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.3rem;
+      animation: bounce 2.2s infinite ease-in-out;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-6px) rotate(3deg); }
+    }
+
+    .brand-tag {
+      display: inline-block;
+      background: #ffd166;
+      color: #2b1d0e;
+      border: 2.5px solid #2b1d0e;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      margin-bottom: 10px;
+      box-shadow: 0 3px 0 #2b1d0e;
+    }
+
     h1 {
-      margin: 0 0 6px;
-      font-size: 1.5rem;
-      color: #0f172a;
+      margin: 4px 0 6px;
+      font-size: 1.65rem;
+      color: #d62828;
+      line-height: 1.2;
     }
+
     .sub {
-      margin: 0 0 20px;
-      font-size: 0.95rem;
-      color: #64748b;
+      margin: 0 0 18px;
+      font-size: 0.96rem;
+      color: #5c4329;
+      font-weight: 500;
     }
+
+    .food-strip {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      font-size: 1.3rem;
+      margin-bottom: 14px;
+      opacity: 0.9;
+    }
+
     .stars {
       display: flex;
       justify-content: center;
-      gap: 10px;
-      margin-bottom: 20px;
+      gap: 8px;
+      margin-bottom: 18px;
     }
+
     .star {
-      font-size: 2.3rem;
+      font-size: 2.4rem;
       background: none;
       border: none;
-      color: #cbd5e1;
+      color: #e6d5b8;
       cursor: pointer;
       padding: 0;
+      line-height: 1;
+      -webkit-text-stroke: 2px #2b1d0e;
       transition: transform 0.12s ease, color 0.12s ease;
     }
-    .star.active { color: #f59e0b; }
-    .star:active { transform: scale(1.18); }
+
+    .star.active {
+      color: #ffb703;
+      transform: scale(1.06);
+    }
+
+    .star:active {
+      transform: scale(1.22);
+    }
 
     .review-wrap {
       position: relative;
       margin-bottom: 18px;
     }
+
     textarea {
       width: 100%;
-      min-height: 110px;
-      padding: 14px 52px 14px 14px;
-      border: 1.5px solid #e2e8f0;
-      border-radius: 14px;
-      font-size: 0.98rem;
-      color: #0f172a;
-      background: #f8fafc;
+      min-height: 118px;
+      padding: 14px 56px 14px 14px;
+      border: 3px solid #2b1d0e;
+      border-radius: 18px;
+      font-size: 1rem;
+      font-weight: 500;
+      color: #2b1d0e;
+      background: #fff8e7;
       resize: none;
       outline: none;
       line-height: 1.45;
+      box-shadow: inset 0 3px 0 rgba(43, 29, 14, 0.08);
     }
+
     textarea:focus {
-      border-color: #2563eb;
       background: #ffffff;
+      border-color: #ff6b35;
     }
+
     .dice-btn {
       position: absolute;
       right: 10px;
       top: 10px;
-      width: 38px;
-      height: 38px;
-      border: none;
-      border-radius: 10px;
-      background: #eff6ff;
+      width: 40px;
+      height: 40px;
+      border: 2.5px solid #2b1d0e;
+      border-radius: 12px;
+      background: #ffd166;
       font-size: 1.25rem;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.15s ease;
+      box-shadow: 0 4px 0 #2b1d0e;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
     }
+
     .dice-btn:active {
-      transform: rotate(45deg) scale(0.95);
+      transform: translateY(3px) rotate(25deg);
+      box-shadow: 0 1px 0 #2b1d0e;
     }
 
     .submit-btn {
       width: 100%;
       padding: 14px;
-      border: none;
-      border-radius: 14px;
-      background: #16a34a;
-      color: #ffffff;
-      font-size: 1.05rem;
-      font-weight: 600;
+      border: 3px solid #2b1d0e;
+      border-radius: 16px;
+      background: #2ec4b6;
+      color: #2b1d0e;
+      font-size: 1.12rem;
+      font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25);
+      box-shadow: 0 6px 0 #2b1d0e;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
     }
+
     .submit-btn:active {
-      transform: scale(0.98);
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #2b1d0e;
     }
+
     .msg {
-      margin-top: 12px;
-      font-size: 0.86rem;
-      color: #16a34a;
-      min-height: 18px;
+      margin-top: 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #16803c;
+      min-height: 20px;
     }
+
     .fallback-link {
       display: inline-block;
-      margin-top: 10px;
-      font-size: 0.88rem;
-      color: #2563eb;
+      margin-top: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #d62828;
       text-decoration: underline;
     }
   </style>
 </head>
 <body>
   <div class="card">
+    <div class="chef-badge">👨‍🍳</div>
+    <div class="brand-tag">Vikas Sweets &amp; Restaurant</div>
     <h1>Thanks for visiting us! 🙏</h1>
-    <p class="sub">Apna experience share karein, humein bahut khushi hogi.</p>
+    <p class="sub">Apna swadisht experience share karein, humein bahut khushi hogi!</p>
+
+    <div class="food-strip" aria-hidden="true">
+      <span>🍲</span><span>🥟</span><span>🍛</span><span>🍬</span><span>☕</span>
+    </div>
 
     <div class="stars" id="stars" aria-label="Rate us"></div>
 
@@ -136,23 +231,17 @@
       <button type="button" class="dice-btn" id="diceBtn" title="Change review">🎲</button>
     </div>
 
-    <button type="button" class="submit-btn" id="submitBtn">Submit Review</button>
+    <button type="button" class="submit-btn" id="submitBtn">⭐ Submit Review</button>
     <div class="msg" id="msg"></div>
-    <a class="fallback-link" id="fallbackLink" href="#">
-      Open Google Review directly
+    <a class="fallback-link" id="fallbackLink" href="https://search.google.com/local/writereview?placeid=ChIJHX5n5OH7YjkRfQPdKn-XNp0">
+      Direct Google Review kholein
     </a>
   </div>
 
   <script>
-    // 1. Direct review open ke liye yahan ChIJ... Place ID daalein
-    const GOOGLE_PLACE_ID = "";
-
-    // 2. Ya agar aapke paas direct writereview link hai to yahan daalein
-    const DIRECT_REVIEW_URL = "";
-
-    // 3. Fallback (Place ID na ho to)
+    const GOOGLE_PLACE_ID = "ChIJHX5n5OH7YjkRfQPdKn-XNp0";
+    const DIRECT_REVIEW_URL = "https://search.google.com/local/writereview?placeid=ChIJHX5n5OH7YjkRfQPdKn-XNp0";
     const MAPS_FALLBACK_URL = "https://maps.app.goo.gl/L13Z338MK5SDaU5Q6?g_st=ac";
-    const RESTAURANT_NAME = "My Restaurant";
 
     const BASE_REVIEWS = [
       "Khana ekdum zabardast tha, taste bilkul fresh aur ghar jaisa.",
@@ -161,7 +250,7 @@
       "Ambience bahut achha hai, family aur friends ke saath aane ke liye best jagah.",
       "Portion size aur price dono ekdum value for money hain.",
       "Safai aur hygiene ka bahut achha dhyan rakha gaya hai.",
-      "Starter se leke dessert tak sab kuch mast laga.",
+      "Sweets se leke snacks tak sab kuch mast laga.",
       "Weekend pe bhi management smooth tha, definitely dobara aayenge.",
       "Spices bilkul balanced thi, na zyada teekha na pheeka.",
       "Quick bite aur dinner dono ke liye badiya jagah hai.",
@@ -216,20 +305,13 @@
     }
 
     function getDirectReviewUrl() {
-      if (GOOGLE_PLACE_ID.trim()) {
-        return `https://search.google.com/local/writereview?placeid=${encodeURIComponent(GOOGLE_PLACE_ID.trim())}`;
-      }
       if (DIRECT_REVIEW_URL.trim()) {
         return DIRECT_REVIEW_URL.trim();
       }
-      if (MAPS_FALLBACK_URL.trim()) {
-        return MAPS_FALLBACK_URL.trim();
+      if (GOOGLE_PLACE_ID.trim()) {
+        return `https://search.google.com/local/writereview?placeid=${encodeURIComponent(GOOGLE_PLACE_ID.trim())}`;
       }
-      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(RESTAURANT_NAME + " reviews")}`;
-    }
-
-    function syncFallbackLink() {
-      fallbackLink.href = getDirectReviewUrl();
+      return MAPS_FALLBACK_URL.trim();
     }
 
     document.getElementById("diceBtn").onclick = () => {
@@ -248,15 +330,15 @@
           reviewEl.select();
           document.execCommand("copy");
         }
-        msgEl.textContent = "Review copy ho gaya! Direct review page khul raha hai...";
+        msgEl.textContent = "Review copy ho gaya! Direct review box khul raha hai...";
       }
 
-      window.location.replace(url);
+      window.location.href = url;
     };
 
     renderStars();
     rollDice();
-    syncFallbackLink();
+    fallbackLink.href = getDirectReviewUrl();
   </script>
 </body>
 </html>
